@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual aula de drinks combina com você? · Mixologia e Negócios</title>
+<meta name="description" content="Descubra em 1 minuto qual aula de drinks combina com o seu jeito de trabalhar.">
+
+<!-- ============ RASTREAMENTO (pixel-ready) ============
+     Os IDs entram na Aula 3 (Tráfego): cole os IDs e descomente os blocos. -->
+
+<!-- Meta Pixel
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '[PLUG: SEU_PIXEL_ID]');
+fbq('track', 'PageView');
+</script>
+-->
+
+<!-- Google Tag Manager (opcional)
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','[PLUG: GTM-XXXXXXX]');</script>
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#A4511F; --primary-hover:#8A4219; --on-primary:#FFFFFF;
+    --secondary:#2F4A3A; --on-secondary:#F6F1E7; --accent:#D9BC85;
+    --surface:#F6F1E7; --raised:#FFFCF6; --text:#1E1B18; --muted:#5C544B;
+    --border:#E2D8C6; --error:#A33A2A;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+    --shadow:0 1px 2px rgba(30,27,24,.05),0 8px 24px rgba(30,27,24,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--surface);color:var(--text);font:400 18px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px}
+  .brand{font-family:var(--serif);font-weight:600;font-size:18px;text-align:center;padding:8px 0 24px}
+  .brand em{font-weight:400}
+  .screen{display:none} .screen.on{display:block;animation:in .24s ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .eyebrow{font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--primary)}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
+  h1{font-size:44px;line-height:1.1;letter-spacing:-.015em}
+  h2{font-size:30px;line-height:1.2}
+  h3{font-size:24px;line-height:1.25}
+  .lead{font-size:20px;color:var(--muted);margin:16px 0 0}
+  .center{text-align:center}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;margin:32px auto 0;min-height:56px;padding:16px 28px;border:0;border-radius:8px;background:var(--primary);color:var(--on-primary);font:600 17px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .15s ease-out}
+  .btn:hover{background:var(--primary-hover)}
+  .meta{font-size:15px;color:var(--muted);margin-top:12px}
+  .legal{font-size:14px;color:var(--muted);text-align:center;margin-top:48px;opacity:.9}
+  /* perguntas */
+  .progress{height:4px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:24px}
+  .progress span{display:block;height:100%;width:0;background:var(--primary);transition:width .24s ease-out}
+  .count{font-size:15px;color:var(--muted);margin-bottom:8px}
+  .opts{display:grid;gap:12px;margin-top:24px}
+  .opt{display:block;width:100%;text-align:left;background:var(--raised);border:1px solid var(--border);border-radius:14px;padding:18px 20px;font:400 18px/1.45 var(--sans);color:var(--text);cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s ease-out}
+  .opt:hover,.opt:focus-visible{border-color:var(--primary);outline:none}
+  .back{background:none;border:0;color:var(--muted);font:400 15px var(--sans);cursor:pointer;margin-top:20px;padding:8px 0}
+  /* gate */
+  .card{background:var(--raised);border:1px solid var(--border);border-radius:14px;padding:32px 24px;box-shadow:var(--shadow)}
+  label{display:block;font-size:15px;font-weight:600;margin:18px 0 6px}
+  input{width:100%;height:56px;padding:0 16px;border:1px solid var(--border);border-radius:8px;background:#fff;font:400 18px var(--sans);color:var(--text)}
+  input:focus{outline:none;border:2px solid var(--primary);padding:0 15px}
+  .err{color:var(--error);font-size:15px;margin-top:6px;display:none}
+  .priv{font-size:14px;color:var(--muted);margin-top:16px;text-align:center}
+  /* resultado */
+  .reveal{text-align:center;padding:16px 0 8px}
+  .reveal h1{margin-top:8px}
+  .mirror{font-size:21px;line-height:1.55;margin:20px auto 0;max-width:620px}
+  .block{margin-top:48px}
+  .block p{margin:12px 0 0}
+  .steps{display:grid;gap:12px;margin-top:20px}
+  .step{background:var(--raised);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+  .step b{font-family:var(--serif);font-weight:600;font-size:20px}
+  .step.hl{border:2px solid var(--primary)}
+  .step.hl .tag{display:inline-block;margin-left:8px;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--primary);border:1px solid var(--primary);border-radius:999px;padding:4px 10px;vertical-align:middle}
+  .offer{background:var(--secondary);color:var(--on-secondary);border-radius:14px;padding:40px 24px;margin-top:48px}
+  .offer .rule{width:48px;height:1px;background:var(--accent);margin-bottom:20px}
+  .offer h2{color:var(--on-secondary)}
+  .offer ul{padding-left:20px;margin:20px 0 0}
+  .offer li{margin:8px 0}
+  .offer .inc{margin-top:24px;padding-top:20px;border-top:1px solid rgba(217,188,133,.35)}
+  .offer .inc p{margin:8px 0}
+  .offer .price{font:500 48px/1 var(--serif);color:var(--accent);margin-top:24px;text-align:center}
+  .offer .why{text-align:center;font-size:16px;opacity:.85;margin-top:8px}
+  .offer .btn{background:var(--accent);color:var(--text)}
+  .offer .btn:hover{background:#cfae6f}
+  .proof li{margin:8px 0}
+  .guarantee{background:var(--raised);border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:40px;text-align:center}
+  .sign{font-family:var(--serif);font-size:24px;text-align:center;margin-top:48px}
+  @media (max-width:639px){h1{font-size:34px}h2{font-size:26px}.mirror{font-size:19px}.offer .price{font-size:40px}}
+</style>
+<!-- Microsoft Clarity (grátis: mapa de calor e gravação de sessão). Criar o projeto em clarity.microsoft.com e descomentar.
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "[PLUG: CLARITY_ID]");</script>
+-->
+</head>
+<body>
+<!-- Google Tag Manager (noscript), descomentar junto com o GTM
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=[PLUG: GTM-XXXXXXX]" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+-->
+<div class="wrap">
+  <div class="brand">Mixologia <em>e Negócios</em></div>
+
+  <!-- ABERTURA -->
+  <section class="screen on center" id="s-intro">
+    <span class="eyebrow">Quiz de 1 minuto</span>
+    <h1 style="margin-top:12px">Tem gente pagando para aprender o que você faz todo dia.</h1>
+    <p class="lead">Descubra em 1 minuto qual aula de drinks combina com o seu jeito de trabalhar, e o que ainda trava essa aula.</p>
+    <button class="btn" onclick="start()">Começar</button>
+    <p class="meta">7 perguntas · resultado na hora</p>
+    <p class="legal">Proibido para menores de 18 anos. Beba com moderação.</p>
+  </section>
+
+  <!-- PERGUNTAS -->
+  <section class="screen" id="s-quiz">
+    <div class="progress"><span id="bar"></span></div>
+    <div class="count" id="count"></div>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back" onclick="prev()">← Voltar</button>
+  </section>
+
+  <!-- GATE -->
+  <section class="screen" id="s-gate">
+    <div class="card">
+      <h2 class="center">Seu resultado está pronto.</h2>
+      <p class="center" style="color:var(--muted);margin:12px 0 8px">Diga para onde enviar e veja agora qual aula combina com você.</p>
+      <form id="gate" novalidate>
+        <label for="f-nome">Nome</label>
+        <input id="f-nome" name="nome" autocomplete="given-name" required>
+        <div class="err" id="e-nome">Digite o seu nome.</div>
+        <label for="f-email">E-mail</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+        <div class="err" id="e-email">Digite um e-mail válido.</div>
+        <label for="f-whats">WhatsApp (com DDD)</label>
+        <input id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999" required>
+        <div class="err" id="e-whats">Digite o WhatsApp com DDD.</div>
+        <button class="btn" type="submit">Ver meu resultado</button>
+        <p class="priv">Seus dados ficam só com a Mixologia e Negócios. Nada de spam, e você sai da lista quando quiser.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section class="screen" id="s-result"></section>
+</div>
+
+<script>
+/* ===================== CONFIGURAÇÃO (pontos de integração) ===================== */
+// [PLUG 1] Webhook que recebe o lead no CRM / ferramenta de e-mail
+//          (nome, e-mail, WhatsApp, tag do resultado, tag de momento).
+const WEBHOOK_URL = "[PLUG: URL_DO_WEBHOOK]";
+// [PLUG 2] Link do checkout do ebook (com order bump). O utm_content com o perfil é adicionado sozinho.
+const CHECKOUT_URL = "https://pay.hotmart.com/N108613736O";
+
+/* ===================== PERGUNTAS ===================== */
+// Pontuação: A = Anfitrião, B = Mestre de Bancada, C = Conector. P7 não pontua (vira o campo "momento").
+const Q = [
+  {t:"No balcão, qual momento você mais curte?", o:[
+    ["Quando o bar lota e a galera fica olhando você preparar o drink.","A"],
+    ["Quando alguém pergunta como o drink é feito e você explica o detalhe.","B"],
+    ["Quando chega o grupo de uma empresa ou de um evento de marca e é você quem resolve.","C"]]},
+  {t:"Se você desse uma aula semana que vem, quem você chamaria primeiro?", o:[
+    ["Uma galera de amigos ou um aniversário. Quanto mais gente, melhor.","A"],
+    ["Um casal ou um grupo pequeno que quer aprender de verdade.","B"],
+    ["Alguém do RH de uma empresa, ou aquele cliente do bar que trabalha em uma.","C"]]},
+  {t:"O que mais te incomoda hoje?", o:[
+    ["Fazer a festa acontecer e ser lembrado só como “o cara do bar”.","A"],
+    ["Saber muito de drink e ser visto como quem só serve bebida.","B"],
+    ["Conhecer muita gente e nunca ter transformado isso em algo seu.","C"]]},
+  {t:"Quando você pensa em dar uma aula, qual pensamento aparece primeiro?", o:[
+    ["“Eu seguro uma turma, mas não faço ideia de quanto cobrar.”","A"],
+    ["“Será que eu tenho moral para dar aula? Isso é para quem é conhecido.”","B"],
+    ["“Eu até sei quem compraria, mas não sei como oferecer.”","C"]]},
+  {t:"Onde essa aula poderia acontecer?", o:[
+    ["No salão de um bar ou de uma casa de festa, com espaço para muita gente.","A"],
+    ["Numa bancada com poucos lugares, cada um com a mão na massa.","B"],
+    ["Dentro da empresa, numa sala de reunião ou na festa de fim de ano.","C"]]},
+  {t:"Qual frase você mais gostaria de ouvir no fim da aula?", o:[
+    ["“Foi a melhor parte da festa.”","A"],
+    ["“Agora eu sei fazer esse drink em casa.”","B"],
+    ["“Vamos fechar para a equipe toda no ano que vem.”","C"]]},
+  {t:"Com que frequência você pensa em ter algo seu na coquetelaria?", m:true, o:[
+    ["Quase nunca. Gosto do que faço hoje.","baixo"],
+    ["De vez em quando.","medio"],
+    ["Toda semana. Já pensei “não vou passar a vida toda aqui”.","alto"]]}
+];
+
+/* ===================== RESULTADOS ===================== */
+const STEPS = {
+  tema:["Tema","Uma aula com tema, que se destaca das genéricas."],
+  preco:["Preço","Calculado pela planilha e publicado, por pessoa e por turma."],
+  turma:["Turma","A primeira turma por 4 canais: sua rede, Sympla e plataformas de experiência, o bar parceiro e as empresas."]
+};
+const R = {
+  A:{slug:"anfitriao", tag:"quiz_anfitriao", nome:"O Anfitrião", formato:"aula show", hl:"preco",
+    espelho:"Você é quem faz a sala acontecer. Quando o bar lota, você cresce, e as pessoas param para ver você preparar o drink. Muita gente sabe fazer drink. Pouca gente prende a atenção de uma turma inteira.",
+    dor:"A sua trava é o preço. Quem tem presença como a sua costuma aceitar o valor que oferecem e deixa o show sair barato. Sem uma conta clara de insumo, tempo e espaço, a aula vira só mais um extra.",
+    ponte:"A aula que combina com você é a aula show: turma grande, demonstração e degustação. O passo que falta é o preço calculado e publicado, por pessoa e por turma, antes de aceitar qualquer convite.",
+    headline:"Sua aula show com tema, roteiro de 2 horas e preço calculado para turma grande.",
+    bullets:["Cobrar por pessoa ou por turma: quando cada um faz sentido.","A conta simples que mostra se a sua aula paga o insumo, o seu tempo e o espaço antes de você publicar o preço.","Três exemplos de cálculo prontos: aula para amigos, para casal e para empresa.","A regra do número mínimo de alunos que evita dar aula no prejuízo.","Aula de 2 horas, no dia e no horário que você escolher."],
+    cta:"Quero montar minha aula show"},
+  B:{slug:"mestre", tag:"quiz_mestre", nome:"O Mestre de Bancada", formato:"aula prática", hl:"tema",
+    espelho:"Você é do detalhe. Gosta de explicar por que o gelo, a dose e a ordem fazem diferença, e se incomoda quando tratam o seu trabalho como “só servir bebida”.",
+    dor:"A sua trava é achar que dar aula é coisa de bartender famoso. Por isso o que você sabe fica preso ao balcão. E quando a aula aparece, ela sai genérica, igual a todas as outras, e ninguém percebe o seu detalhe.",
+    ponte:"A aula que combina com você é a aula prática: turma pequena, cada um com a mão na massa. O passo que falta é o tema. Uma aula com tema mostra o seu detalhe antes mesmo de a turma chegar, e você não precisa ser conhecido para isso.",
+    headline:"Sua aula prática com um tema que mostra o que você sabe.",
+    bullets:["Por que a aula genérica fica sem turma, e o que muda quando ela ganha um tema.","Os 6 tipos de tema (data, destilado nacional, casal, empresa, sem álcool, causa), e qual combina com a sua rede.","Como transformar um drink que você faz todo dia no tema de uma aula inteira.","O roteiro minuto a minuto que segura uma turma de 10 pessoas por 2 horas.","Por que você não precisa ficar conhecido antes de dar a primeira aula."],
+    cta:"Quero montar minha aula prática"},
+  C:{slug:"conector", tag:"quiz_conector", nome:"O Conector", formato:"aula para empresas", hl:"turma",
+    espelho:"Você conhece gente. Cliente do bar que trabalha em empresa, pessoal de marca, organizador de evento. Quando aparece um grupo grande, é você quem resolve.",
+    dor:"A sua trava é a proposta. Você sabe quem compraria, mas nunca transformou esse contato numa proposta com tema, formato e preço. E sem proposta, a conversa termina no “vamos ver”.",
+    ponte:"A aula que combina com você é a aula para empresas: confraternização, integração, fim de ano, inclusive sem álcool. O passo que falta é a proposta pronta e os canais certos para enviar. Dezembro é a época em que as empresas mais procuram esse tipo de programa.",
+    headline:"Sua aula para empresas com a proposta pronta para enviar.",
+    bullets:["O tema de aula que as empresas procuram em dezembro, e por que ele funciona até sem álcool.","O texto de proposta para empresa que você só precisa preencher e enviar.","A pergunta que mostra se a sua primeira turma vem da sua rede, do bar ou de uma empresa.","Onde publicar a sua aula para ser encontrada por quem já procura um programa com drinks.","Proposta para empresa pronta para enviar, e mais três propostas enviadas até o dia 6 do plano."],
+    cta:"Quero montar minha aula para empresas"}
+};
+
+/* ===================== MOTOR ===================== */
+let i = 0, answers = [], result = null, momento = null;
+const $ = id => document.getElementById(id);
+function track(ev, params){
+  // Dispara no Pixel e no GTM quando estiverem ativos (Aula 3). Sem eles, só registra no console.
+  try{ if(window.fbq){ ev==="Lead" ? fbq("track","Lead",params||{}) : fbq("trackCustom",ev,params||{}); } }catch(e){}
+  try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev},params||{})); }catch(e){}
+  console.log("[evento]", ev, params||"");
+}
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on")); $(id).classList.add("on"); window.scrollTo({top:0,behavior:"smooth"}); }
+function start(){ i=0; answers=[]; show("s-quiz"); render(); }
+function render(){
+  const q = Q[i];
+  $("bar").style.width = ((i)/Q.length*100)+"%";
+  $("count").textContent = "Pergunta "+(i+1)+" de "+Q.length;
+  $("qtext").textContent = q.t;
+  $("opts").innerHTML = "";
+  q.o.forEach(([txt,val])=>{
+    const b=document.createElement("button"); b.className="opt"; b.type="button"; b.textContent=txt;
+    b.onclick=()=>pick(val); $("opts").appendChild(b);
+  });
+  $("back").style.visibility = i===0 ? "hidden" : "visible";
+}
+function pick(val){
+  if(i===0 && answers.length===0) track("quiz_start");
+  answers[i]=val;
+  track("quiz_pergunta",{pergunta:i+1}); // drop-off por pergunta (mostra onde o lead desiste)
+  if(i < Q.length-1){ i++; render(); }
+  else { $("bar").style.width="100%"; momento = answers[Q.length-1]; result = score(); track("quiz_complete",{resultado:R[result].slug}); show("s-gate"); }
+}
+function prev(){ if(i>0){ i--; render(); } }
+function score(){
+  const s={A:0,B:0,C:0};
+  answers.slice(0,6).forEach(v=>{ if(s[v]!==undefined) s[v]++; });
+  const max=Math.max(s.A,s.B,s.C);
+  const top=Object.keys(s).filter(k=>s[k]===max);
+  if(top.length===1) return top[0];
+  const trava=answers[3];                 // desempate 1: a P4 (a trava)
+  if(top.includes(trava)) return trava;
+  return top.includes("B") ? "B" : top[0]; // desempate 2: Mestre de Bancada
+}
+
+/* ===================== GATE ===================== */
+$("gate").addEventListener("submit", e=>{
+  e.preventDefault();
+  const nome=$("f-nome").value.trim(), email=$("f-email").value.trim(), whats=$("f-whats").value.replace(/\D/g,"");
+  const okN=nome.length>1, okE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), okW=whats.length>=10 && whats.length<=13;
+  $("e-nome").style.display=okN?"none":"block"; $("e-email").style.display=okE?"none":"block"; $("e-whats").style.display=okW?"none":"block";
+  if(!(okN&&okE&&okW)) return;
+  const lead={nome, email, whatsapp:whats, tags:[R[result].tag,"momento_"+momento], resultado:R[result].slug, momento, respostas:answers};
+  // [PLUG 1] Envio do lead + tags para o CRM / ferramenta de e-mail.
+  if(WEBHOOK_URL.indexOf("[PLUG")!==0){
+    fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(lead)}).catch(()=>{});
+  } else { console.log("[lead, webhook ainda não plugado]", lead); }
+  track("Lead",{resultado:R[result].slug});
+  renderResult(nome);
+  show("s-result");
+});
+
+/* ===================== RESULTADO ===================== */
+function esc(t){ const d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
+function renderResult(nome){
+  const r=R[result], first=esc(nome.split(" ")[0]);
+  const steps=["tema","preco","turma"].map((k,n)=>{
+    const [t,d]=STEPS[k], hl=k===r.hl;
+    return `<div class="step${hl?" hl":""}"><b>${n+1}. ${t}</b>${hl?'<span class="tag">o seu ponto</span>':""}<p style="margin:6px 0 0">${d}</p></div>`;
+  }).join("");
+  const link = CHECKOUT_URL.indexOf("[PLUG")===0 ? "#" : CHECKOUT_URL+(CHECKOUT_URL.includes("?")?"&":"?")+"utm_content="+r.slug;
+  $("s-result").innerHTML = `
+    <div class="reveal">
+      <span class="eyebrow">${first}, o seu resultado</span>
+      <h1>Você é ${r.nome}.</h1>
+      <p class="mirror">${r.espelho}</p>
+    </div>
+    <div class="block"><h3>O que trava a sua aula hoje</h3><p>${r.dor}</p></div>
+    <div class="block"><h3>O caminho para você</h3><p>${r.ponte}</p></div>
+    <div class="block"><h3>Como a sua primeira aula sai do papel</h3><div class="steps">${steps}</div></div>
+    <div class="offer">
+      <div class="rule"></div>
+      <h2>${r.headline}</h2>
+      <ul>${r.bullets.map(b=>`<li>${b}</li>`).join("")}</ul>
+      <div class="inc">
+        <p><b>O ebook Monte e Venda Sua 1ª Aula de Drinks:</b> 8 capítulos e a página “Seu plano de 7 dias”.</p>
+        <p><b>Bônus 1, Kit da 1ª Aula:</b> roteiro de 2 horas, checklist de bancada, lista de compras para 10 pessoas, proposta para empresa, post de divulgação e roteiro de parceria com o bar.</p>
+        <p><b>Bônus 2, Planilha de Preço e Política.</b></p>
+        <p><b>Plano de 7 dias por e-mail:</b> a aula pronta em um fim de semana e as primeiras propostas enviadas até o dia 6.</p>
+        <!-- [DONO: valores de referência de cada item (pendência valores-stack)] -->
+      </div>
+      <div class="price">R$ 37</div>
+      <p class="why">É a porta de entrada da Mixologia e Negócios. O preço é baixo de propósito, para você começar.</p>
+      <a class="btn" id="cta" href="${link}">${r.cta}</a>
+    </div>
+    <div class="block proof">
+      <h3>Esse mercado já existe</h3>
+      <ul>
+        <li>Aulas de drinks para o público final saem de R$ 65 a R$ 180 por pessoa. Para empresas em SP, de R$ 250 a R$ 450 por pessoa. Valores de referência do mercado, não são promessa de resultado.</li>
+        <li>Aulas com tema chamam de 10 a 30 vezes mais atenção que as genéricas.</li>
+        <li>Feito por quem tem 14 anos de balcão e consultoria de coquetelaria.</li>
+      </ul>
+      <!-- [SEM PROVA AINDA] Estudo de caso do perfil ${r.nome}: entra quando existirem os 3 casos reais (pendência casos-reais). -->
+    </div>
+    <div class="guarantee"><h3>Garantia de 7 dias</h3><p>Faça o plano de 7 dias. Se não servir para você, devolvemos o valor, sem pergunta.</p></div>
+    <a class="btn" href="${link}" onclick="track('cta_click',{resultado:'${r.slug}',posicao:'final'})">${r.cta}</a>
+    <p class="sign">O que você sabe tem valor.</p>
+    <p class="legal">Proibido para menores de 18 anos. Beba com moderação.<br>Mixologia e Negócios · Coquetelaria também é negócio.</p>`;
+  $("cta").addEventListener("click",()=>track("cta_click",{resultado:r.slug,posicao:"oferta"}));
+}
+</script>
+</body>
+</html>
