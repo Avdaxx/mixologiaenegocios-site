@@ -9,17 +9,16 @@
 <!-- ============ RASTREAMENTO (pixel-ready) ============
      Os IDs entram na Aula 3 (Tráfego): cole os IDs e descomente os blocos. -->
 
-<!-- Meta Pixel
+<!-- Meta Pixel (ativo) -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '[PLUG: SEU_PIXEL_ID]');
+fbq('init', '1118434777460070');
 fbq('track', 'PageView');
 </script>
--->
 
 <!-- Google Tag Manager (opcional)
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -295,7 +294,17 @@ function renderResult(nome){
     const [t,d]=STEPS[k], hl=k===r.hl;
     return `<div class="step${hl?" hl":""}"><b>${n+1}. ${t}</b>${hl?'<span class="tag">o seu ponto</span>':""}<p style="margin:6px 0 0">${d}</p></div>`;
   }).join("");
-  const link = CHECKOUT_URL.indexOf("[PLUG")===0 ? "#" : CHECKOUT_URL+(CHECKOUT_URL.includes("?")?"&":"?")+"utm_content="+r.slug;
+  // sck = origem da venda na Hotmart: "quiz-{perfil}", ou "fonte-campanha-quiz-{perfil}" quando o lead veio de anúncio com UTMs.
+  const link = (()=>{
+    if(CHECKOUT_URL.indexOf("[PLUG")===0) return "#";
+    const p=new URLSearchParams(location.search), u=new URL(CHECKOUT_URL);
+    const limpa=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9_-]+/g,"-").replace(/^-+|-+$/g,"");
+    p.forEach((v,k)=>{ if(k!=="sck") u.searchParams.set(k,v); });
+    u.searchParams.set("utm_content", r.slug);
+    const sck=[p.get("utm_source"),p.get("utm_campaign"),"quiz",r.slug].map(limpa).filter(Boolean).join("-");
+    u.searchParams.set("sck", sck.slice(0,60));
+    return u.toString();
+  })();
   $("s-result").innerHTML = `
     <div class="reveal">
       <span class="eyebrow">${first}, o seu resultado</span>

@@ -9,18 +9,17 @@
 <!-- ============ RASTREAMENTO (pixel-ready) ============
      Os IDs entram na Aula 3 (Tráfego): cole os IDs e descomente os blocos. -->
 
-<!-- Meta Pixel
+<!-- Meta Pixel (ativo) -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '[PLUG: SEU_PIXEL_ID]');
+fbq('init', '1118434777460070');
 fbq('track', 'PageView');
 fbq('track', 'ViewContent', {content_name: 'ebook-1a-aula-de-drinks', value: 37, currency: 'BRL'});
 </script>
--->
 
 <!-- Google Tag Manager (opcional)
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -160,7 +159,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="play" aria-hidden="true"></div>
       <small>Vídeo em gravação</small>
           </div>
-    <a class="btn cta" data-pos="topo" href="https://pay.hotmart.com/N108613736O">Quero montar minha primeira aula</a>
+    <a class="btn cta" data-pos="topo" href="https://pay.hotmart.com/N108613736O?sck=oferta">Quero montar minha primeira aula</a>
     <p class="btn-note">R$ 37 · acesso imediato · garantia de 7 dias</p>
   </div>
 </header>
@@ -244,7 +243,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p class="sum">Tudo isso somado: <s><span class="dono">[DONO: total]</span></s></p>
       <div class="price">R$ 37</div>
       <p class="why">É a porta de entrada da Mixologia e Negócios. O preço é baixo de propósito, para você começar sem pensar duas vezes.</p>
-      <a class="btn cta" data-pos="oferta" href="https://pay.hotmart.com/N108613736O">Quero montar minha primeira aula</a>
+      <a class="btn cta" data-pos="oferta" href="https://pay.hotmart.com/N108613736O?sck=oferta">Quero montar minha primeira aula</a>
       <p class="btn-note">Acesso imediato no seu e-mail · garantia de 7 dias</p>
     </div>
   </div>
@@ -319,7 +318,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <section style="padding-top:0">
   <div class="wrap narrow">
     <p class="sign">O que você sabe tem valor.</p>
-    <a class="btn cta" data-pos="final" href="https://pay.hotmart.com/N108613736O">Quero montar minha primeira aula</a>
+    <a class="btn cta" data-pos="final" href="https://pay.hotmart.com/N108613736O?sck=oferta">Quero montar minha primeira aula</a>
     <p class="btn-note">R$ 37 · garantia de 7 dias</p>
   </div>
 </section>
@@ -364,14 +363,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     try{ if(window.fbq) fbq('trackCustom', ev, params||{}); }catch(e){}
     try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev}, params||{})); }catch(e){}
   }
-  // Repassa as UTMs do anúncio para o link do checkout.
+  // Repassa as UTMs do anúncio para o checkout e monta o sck (origem da venda na Hotmart).
+  // sck: usa o sck da URL, se vier; senão monta "fonte-campanha-anuncio" das UTMs; senão fica "oferta".
   (function(){
-    var q = location.search.replace(/^\?/, '');
+    var p = new URLSearchParams(location.search);
+    var limpa = function(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,''); };
+    var sck = limpa(p.get('sck')) || [p.get('utm_source'), p.get('utm_campaign'), p.get('utm_content')].map(limpa).filter(Boolean).join('-');
     document.querySelectorAll('a.cta').forEach(function(a){
       a.addEventListener('click', function(){ track('cta_click', {posicao: a.dataset.pos, variante: window.AB_VARIANTE}); });
       var h = a.getAttribute('href');
       if(h.indexOf('[PLUG') === 0){ a.setAttribute('href', '#oferta'); return; } // até plugar o checkout
-      if(q) a.setAttribute('href', h + (h.indexOf('?') > -1 ? '&' : '?') + q);
+      try {
+        var u = new URL(h);
+        p.forEach(function(v, k){ if(k !== 'sck') u.searchParams.set(k, v); });
+        if(sck) u.searchParams.set('sck', sck.slice(0, 60));
+        a.setAttribute('href', u.toString());
+      } catch(e) {}
     });
   })();
   // chegou_na_oferta: o "pixel na oferta" do método (audiência de remarketing mais quente).
