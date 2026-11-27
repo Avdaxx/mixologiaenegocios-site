@@ -364,11 +364,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev}, params||{})); }catch(e){}
   }
   // Repassa as UTMs do anúncio para o checkout e monta o sck (origem da venda na Hotmart).
-  // sck: usa o sck da URL, se vier; senão monta "fonte-campanha-anuncio" das UTMs; senão fica "oferta".
+  // sck: usa o sck da URL, se vier; senão monta "fonte-campanha-versao" das UTMs; senão fica "oferta".
+  // Dicionário em projetos/mixologia-e-negocios/trafego/dicionario-sck.md. Mesma regra do quiz (site/index.html):
+  // no máximo 30 caracteres, sem "_"; versão no máximo 4 caracteres; a campanha é a primeira a encurtar.
   (function(){
     var p = new URLSearchParams(location.search);
     var limpa = function(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9-]+/g,'-').replace(/-+/g,'-').replace(/^-+|-+$/g,''); };
-    var sck = limpa(p.get('sck')) || [p.get('utm_source'), p.get('utm_campaign'), p.get('utm_content')].map(limpa).filter(Boolean).join('-');
+    var montaSck = function(fonte, campanha, versao){
+      var MAX = 30, cut = function(s, n){ return s.slice(0, Math.max(n, 0)).replace(/-+$/, ''); };
+      var f = limpa(fonte), c = limpa(campanha), v = cut(limpa(versao), 4);
+      var junta = function(a){ return a.filter(Boolean).join('-'); };
+      if(junta([f, c, v]).length > MAX) c = cut(c, MAX - junta([f, v]).length - 1);
+      if(junta([f, c, v]).length > MAX) f = cut(f, MAX - junta([c, v]).length - (junta([c, v]) ? 1 : 0));
+      return junta([f, c, v]);
+    };
+    var sck = limpa(p.get('sck')).slice(0, 30).replace(/-+$/, '') || montaSck(p.get('utm_source'), p.get('utm_campaign'), p.get('utm_content'));
     document.querySelectorAll('a.cta').forEach(function(a){
       a.addEventListener('click', function(){ track('cta_click', {posicao: a.dataset.pos, variante: window.AB_VARIANTE}); });
       var h = a.getAttribute('href');
@@ -376,7 +386,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       try {
         var u = new URL(h);
         p.forEach(function(v, k){ if(k !== 'sck') u.searchParams.set(k, v); });
-        if(sck) u.searchParams.set('sck', sck.slice(0, 30).replace(/-+$/, '')); // Hotmart: máx. 30 caracteres, sem "_"
+        if(sck) u.searchParams.set('sck', sck); // Hotmart: máx. 30 caracteres, sem "_"
         a.setAttribute('href', u.toString());
       } catch(e) {}
     });

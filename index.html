@@ -161,7 +161,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 // [PLUG 1] Webhook que recebe o lead no CRM / ferramenta de e-mail
 //          (nome, e-mail, WhatsApp, tag do resultado, tag de momento).
 const WEBHOOK_URL = "[PLUG: URL_DO_WEBHOOK]";
-// [PLUG 2] Link do checkout do ebook (com order bump). O utm_content com o perfil é adicionado sozinho.
+// [PLUG 2] Link do checkout do ebook (com order bump). O sck e o utm_content (perfil, quando não veio anúncio) são montados sozinhos.
 const CHECKOUT_URL = "https://pay.hotmart.com/N108613736O";
 
 /* ===================== PERGUNTAS ===================== */
@@ -204,21 +204,21 @@ const STEPS = {
   turma:["Turma","A primeira turma por 4 canais: sua rede, Sympla e plataformas de experiência, o bar parceiro e as empresas."]
 };
 const R = {
-  A:{slug:"anfitriao", tag:"quiz_anfitriao", nome:"O Anfitrião", formato:"aula show", hl:"preco",
+  A:{slug:"anfitriao", sck:"q-anf", tag:"quiz_anfitriao", nome:"O Anfitrião", formato:"aula show", hl:"preco",
     espelho:"Você é quem faz a sala acontecer. Quando o bar lota, você cresce, e as pessoas param para ver você preparar o drink. Muita gente sabe fazer drink. Pouca gente prende a atenção de uma turma inteira.",
     dor:"A sua trava é o preço. Quem tem presença como a sua costuma aceitar o valor que oferecem e deixa o show sair barato. Sem uma conta clara de insumo, tempo e espaço, a aula vira só mais um extra.",
     ponte:"A aula que combina com você é a aula show: turma grande, demonstração e degustação. O passo que falta é o preço calculado e publicado, por pessoa e por turma, antes de aceitar qualquer convite.",
     headline:"Sua aula show com tema, roteiro de 2 horas e preço calculado para turma grande.",
     bullets:["Cobrar por pessoa ou por turma: quando cada um faz sentido.","A conta simples que mostra se a sua aula paga o insumo, o seu tempo e o espaço antes de você publicar o preço.","Três exemplos de cálculo prontos: aula para amigos, para casal e para empresa.","A regra do número mínimo de alunos que evita dar aula no prejuízo.","Aula de 2 horas, no dia e no horário que você escolher."],
     cta:"Quero montar minha aula show"},
-  B:{slug:"mestre", tag:"quiz_mestre", nome:"O Mestre de Bancada", formato:"aula prática", hl:"tema",
+  B:{slug:"mestre", sck:"q-mes", tag:"quiz_mestre", nome:"O Mestre de Bancada", formato:"aula prática", hl:"tema",
     espelho:"Você é do detalhe. Gosta de explicar por que o gelo, a dose e a ordem fazem diferença, e se incomoda quando tratam o seu trabalho como “só servir bebida”.",
     dor:"A sua trava é achar que dar aula é coisa de bartender famoso. Por isso o que você sabe fica preso ao balcão. E quando a aula aparece, ela sai genérica, igual a todas as outras, e ninguém percebe o seu detalhe.",
     ponte:"A aula que combina com você é a aula prática: turma pequena, cada um com a mão na massa. O passo que falta é o tema. Uma aula com tema mostra o seu detalhe antes mesmo de a turma chegar, e você não precisa ser conhecido para isso.",
     headline:"Sua aula prática com um tema que mostra o que você sabe.",
     bullets:["Por que a aula genérica fica sem turma, e o que muda quando ela ganha um tema.","Os 6 tipos de tema (data, destilado nacional, casal, empresa, sem álcool, causa), e qual combina com a sua rede.","Como transformar um drink que você faz todo dia no tema de uma aula inteira.","O roteiro minuto a minuto que segura uma turma de 10 pessoas por 2 horas.","Por que você não precisa ficar conhecido antes de dar a primeira aula."],
     cta:"Quero montar minha aula prática"},
-  C:{slug:"conector", tag:"quiz_conector", nome:"O Conector", formato:"aula para empresas", hl:"turma",
+  C:{slug:"conector", sck:"q-con", tag:"quiz_conector", nome:"O Conector", formato:"aula para empresas", hl:"turma",
     espelho:"Você conhece gente. Cliente do bar que trabalha em empresa, pessoal de marca, organizador de evento. Quando aparece um grupo grande, é você quem resolve.",
     dor:"A sua trava é a proposta. Você sabe quem compraria, mas nunca transformou esse contato numa proposta com tema, formato e preço. E sem proposta, a conversa termina no “vamos ver”.",
     ponte:"A aula que combina com você é a aula para empresas: confraternização, integração, fim de ano, inclusive sem álcool. O passo que falta é a proposta pronta e os canais certos para enviar. Dezembro é a época em que as empresas mais procuram esse tipo de programa.",
@@ -286,6 +286,19 @@ $("gate").addEventListener("submit", e=>{
   show("s-result");
 });
 
+/* ===================== SCK (origem da venda na Hotmart) ===================== */
+// Igual em site/oferta/index.html. Monta "fonte-campanha-versao-perfil" em até 30 caracteres.
+const SCK_PERFIL={anfitriao:"q-anf", mestre:"q-mes", conector:"q-con"};
+function limpaSck(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9-]+/g,"-").replace(/-+/g,"-").replace(/^-+|-+$/g,""); }
+function montaSck(fonte, campanha, versao, perfil){
+  const MAX=30, cut=(s,n)=>s.slice(0,Math.max(n,0)).replace(/-+$/,"");
+  let f=limpaSck(fonte), c=limpaSck(campanha), v=cut(limpaSck(versao),4), q=perfil||"";
+  const total=()=>[f,c,v,q].filter(Boolean).join("-").length;
+  if(total()>MAX){ const fixo=[f,v,q].filter(Boolean); c=cut(c, MAX-fixo.join("-").length-1); } // 1º: encurta a campanha
+  if(total()>MAX){ const fixo=[c,v,q].filter(Boolean); f=cut(f, MAX-fixo.join("-").length-(fixo.length?1:0)); } // último recurso: fonte
+  return [f,c,v,q].filter(Boolean).join("-");
+}
+
 /* ===================== RESULTADO ===================== */
 function esc(t){ const d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
 function renderResult(nome){
@@ -294,18 +307,18 @@ function renderResult(nome){
     const [t,d]=STEPS[k], hl=k===r.hl;
     return `<div class="step${hl?" hl":""}"><b>${n+1}. ${t}</b>${hl?'<span class="tag">o seu ponto</span>':""}<p style="margin:6px 0 0">${d}</p></div>`;
   }).join("");
-  // sck = origem da venda na Hotmart: "quiz-{perfil}", ou "fonte-campanha-quiz-{perfil}" quando o lead veio de anúncio com UTMs (máx. 30 caracteres, sem "_").
+  // sck = origem da venda na Hotmart (dicionário em projetos/mixologia-e-negocios/trafego/dicionario-sck.md).
+  // Com UTM: "fonte-campanha-versao-perfil" (ex.: meta-c1-frio-v1-q-anf). Sem UTM nenhuma: "quiz-{perfil}".
+  // Regra da Hotmart (cohort): no máximo 30 caracteres, sem "_".
+  // Corte: versão no máximo 4 caracteres; o perfil nunca é cortado; a campanha é a primeira a encurtar.
   const link = (()=>{
     if(CHECKOUT_URL.indexOf("[PLUG")===0) return "#";
     const p=new URLSearchParams(location.search), u=new URL(CHECKOUT_URL);
-    const limpa=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9-]+/g,"-").replace(/-+/g,"-").replace(/^-+|-+$/g,"");
     p.forEach((v,k)=>{ if(k!=="sck") u.searchParams.set(k,v); });
-    u.searchParams.set("utm_content", r.slug);
-    // Regra da Hotmart (cohort): sck com no máximo 30 caracteres e sem underscore.
-    // Se passar de 30, corta a parte fonte-campanha e preserva o final "quiz-{perfil}".
-    const fim="quiz-"+r.slug, ini=[p.get("utm_source"),p.get("utm_campaign")].map(limpa).filter(Boolean).join("-");
-    const sck = ini ? ini.slice(0, 30-fim.length-1).replace(/-+$/,"")+"-"+fim : fim;
-    u.searchParams.set("sck", sck);
+    // utm_content do anúncio (v1, v2...) é preservado; o perfil só entra nele quando não veio anúncio.
+    if(!p.get("utm_content")) u.searchParams.set("utm_content", r.slug);
+    const temUtm=["utm_source","utm_campaign","utm_content"].some(k=>p.get(k));
+    u.searchParams.set("sck", temUtm ? montaSck(p.get("utm_source"),p.get("utm_campaign"),p.get("utm_content"),r.sck) : "quiz-"+r.slug);
     return u.toString();
   })();
   $("s-result").innerHTML = `
