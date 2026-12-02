@@ -158,9 +158,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <script>
 /* ===================== CONFIGURAÇÃO (pontos de integração) ===================== */
-// [PLUG 1] Webhook que recebe o lead no CRM / ferramenta de e-mail
-//          (nome, e-mail, WhatsApp, tag do resultado, tag de momento).
-const WEBHOOK_URL = "[PLUG: URL_DO_WEBHOOK]";
+// [PLUG 1] Hotmart Send: 1 integração de recebimento por perfil (o Send aplica as tags quiz_<perfil> + quiz_lead).
+//          Envio em formulário (x-www-form-urlencoded): o Send não libera CORS para JSON vindo do navegador.
+const SEND = {
+  anfitriao:{url:"https://handler.send.hotmart.com/convert/o4TQYWl", hottok:"226b5b23-1e95-422a-9d39-d246bdddde93"},
+  mestre:   {url:"https://handler.send.hotmart.com/convert/OLTXdro", hottok:"bb1e81fe-a437-42b7-a813-f465aaddf208"},
+  conector: {url:"https://handler.send.hotmart.com/convert/d6Tnm40", hottok:"b4323e76-1a8e-4232-a5e3-d187942b2c72"}
+};
+// Campos confirmados no teste de 02/12: first_name (Primeiro nome), last_name (Último nome), phone (WhatsApp do Send).
+// Campos extras (resultado, momento, respostas) ficam em "Campos do link de conversão".
 // [PLUG 2] Link do checkout do ebook (com order bump). O sck e o utm_content (perfil, quando não veio anúncio) são montados sozinhos.
 const CHECKOUT_URL = "https://pay.hotmart.com/N108613736O";
 
@@ -277,10 +283,19 @@ $("gate").addEventListener("submit", e=>{
   $("e-nome").style.display=okN?"none":"block"; $("e-email").style.display=okE?"none":"block"; $("e-whats").style.display=okW?"none":"block";
   if(!(okN&&okE&&okW)) return;
   const lead={nome, email, whatsapp:whats, tags:[R[result].tag,"momento_"+momento], resultado:R[result].slug, momento, respostas:answers};
-  // [PLUG 1] Envio do lead + tags para o CRM / ferramenta de e-mail.
-  if(WEBHOOK_URL.indexOf("[PLUG")!==0){
-    fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(lead)}).catch(()=>{});
-  } else { console.log("[lead, webhook ainda não plugado]", lead); }
+  // [PLUG 1] Envio do lead ao Hotmart Send, na integração do perfil do resultado.
+  const dest=SEND[lead.resultado];
+  if(dest){
+    const f=new URLSearchParams();
+    const partes=nome.split(/\s+/), d=whats.replace(/^0+/,"");
+    const fone=(d.length>=12 && d.startsWith("55")) ? d : "55"+d;   // só números, com 55 (formato do link do WhatsApp)
+    f.append("hottok",dest.hottok); f.append("email",email);
+    f.append("first_name",partes[0]); f.append("last_name",partes.slice(1).join(" "));
+    f.append("phone",fone);
+    f.append("resultado",lead.resultado); f.append("momento",momento);
+    f.append("respostas",answers.join(","));
+    fetch(dest.url,{method:"POST",mode:"no-cors",keepalive:true,body:f}).catch(()=>{});
+  }
   track("Lead",{resultado:R[result].slug});
   renderResult(nome);
   show("s-result");
